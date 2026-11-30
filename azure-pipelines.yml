@@ -1,0 +1,36 @@
+# CI qualité PASS — Azure Pipelines (DevOps-ANSUT / PASS-Patrick-Dev)
+# Modèle : mission-maestro/azure-pipelines.yml (maestro-quality, pipeline n° 44).
+# Étapes limitées aux scripts réellement présents dans package.json :
+# pas de lint ni de tests (aucun script `lint` / `test` dans le dépôt).
+trigger: none
+pr: none
+
+name: pass-prototype-quality-$(Date:yyyyMMdd)$(Rev:.r)
+
+pool:
+  vmImage: ubuntu-22.04
+
+variables:
+  CI: 'true'
+
+jobs:
+  - job: quality
+    displayName: 'Install, TypeScript, build'
+    timeoutInMinutes: 20
+    steps:
+      - checkout: self
+        clean: true
+
+      - task: NodeTool@0
+        displayName: 'Node.js 22'
+        inputs:
+          versionSpec: '22.x'
+
+      - bash: npm ci --no-audit --no-fund
+        displayName: 'Install locked dependencies (package-lock.json)'
+
+      - bash: npx tsc --noEmit
+        displayName: 'TypeScript strict'
+
+      - bash: npm run build
+        displayName: 'Production build (vite, clés publiques de démo du .env versionné)'
