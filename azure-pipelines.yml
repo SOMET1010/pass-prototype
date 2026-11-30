@@ -2,10 +2,8 @@
 # Modèle : mission-maestro/azure-pipelines.yml (maestro-quality, pipeline n° 44).
 # Étapes limitées aux scripts réellement présents dans package.json :
 # pas de lint ni de tests (aucun script `lint` / `test` dans le dépôt).
-trigger:
-  enabled: false
-pr:
-  enabled: false
+trigger: none
+pr: none
 
 name: pass-prototype-quality-$(Date:yyyyMMdd)$(Rev:.r)
 
